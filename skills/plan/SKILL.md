@@ -14,6 +14,7 @@ Hard gate: no source edits until the user approves. Reading, running read-only c
 - Search before building: the codebase, its docs, existing libraries and tools. "This already exists in X" is a valid outcome.
 - For a vague idea, ask only what the search did not answer, one question at a time, with your recommended answer: who uses it, the smallest version that proves it, how we will know it worked (a number and a date), what must not break.
 - If the ask looks like the wrong problem, say so in one line; the user decides.
+- Before an unfamiliar area, use `istack:how` for how it works and `istack:why` for why it is that way.
 
 ## 2. Understand what exists
 
@@ -25,6 +26,7 @@ Hard gate: no source edits until the user approves. Reading, running read-only c
 
 - What could break: each consumer, old data versus new data, other clients sharing the code, deploy order between services.
 - Edge cases: empty, first, defaults, concurrency and retries, reconnects, timeouts, large inputs, permissions.
+- Anything that changes state: what happens if it runs twice, or crashes halfway? Design it to converge from whatever state it finds.
 - The one fact that makes the change safe, and the test or query that will prove it.
 
 ## 4. Decide and split

@@ -1,8 +1,8 @@
 # istack
 
-A lean development stack for [Claude Code](https://code.claude.com): five skills for the loop from idea to merged change, and one rules file that applies to every session on your machine.
+A lean development stack for [Claude Code](https://code.claude.com): five skills for the loop from idea to merged change, five small skills for understanding code and learning from mistakes, and one rules file that applies to every session on your machine.
 
-It borrows the parts of [gstack](https://github.com/garrytan/gstack) and [pstack](https://github.com/cursor/plugins/tree/main/pstack) that change outcomes, and leaves out the rest. It is plain Markdown plus two shell scripts. There are no daemons, no build step and no hooks.
+It takes the parts of [gstack](https://github.com/garrytan/gstack) and [pstack](https://github.com/cursor/plugins/tree/main/pstack) that change outcomes, rewritten as one consistent set, and leaves out the rest. It is plain Markdown plus two shell scripts. There are no daemons, no build step and no hooks.
 
 ## What it fixes
 
@@ -28,12 +28,35 @@ AI coding agents fail in predictable ways. istack answers each one with a gate i
 
 Claude picks the skill from its description and the routing table in the rules, so you rarely type these commands. They are there when you want to force a step.
 
+### Understanding and learning
+
+These come from [pstack](https://github.com/cursor/plugins/tree/main/pstack), rewritten for istack. The last three run only when you type them, so they cost almost nothing until used.
+
+| Skill | Does |
+|---|---|
+| `/istack:how` | Explains how part of the codebase works today (entry points, data flow, who owns what), plain definition first, then as deep as you want to go. Read-only. |
+| `/istack:why` | Explains why code is the way it is from commits, MR and PR discussions, tickets and changelogs, with citations, keeping what the authors wrote apart from inference. Read-only. |
+| `/istack:in-your-own-words` | Restates your goal, the problem behind it, the constraints and what is unclear, before any work starts. |
+| `/istack:reflect` | Turns the session's lessons into fixes at the strongest level: make the mistake impossible, then make it fail a check, then automate it, and only then write it down. Asks before editing. |
+| `/istack:no-comments` | Sweeps the comments a change adds: deletes narration and history, rewrites code that needed explaining, turns constraints into tests or types, keeps the rare real "why". |
+
 ## Rules
 
-[`rules/istack.md`](rules/istack.md) is about 50 lines and is imported from `~/.claude/CLAUDE.md`, so it applies everywhere. It holds:
+[`rules/istack.md`](rules/istack.md) is under 60 lines and is imported from `~/.claude/CLAUDE.md`, so it applies everywhere. It holds:
 
 - the routing table;
-- five principles: prove it, root cause with the smallest change, read before writing, checkpoints (a question is not a go-ahead), and reversible proceeds while irreversible pauses;
+- eleven one-line principles:
+  - in your own words;
+  - prove it;
+  - root cause: subtract first, then make the smallest change;
+  - attack the premise;
+  - read before writing;
+  - checkpoints without blocking on reversible choices;
+  - reversible proceeds, irreversible pauses;
+  - test behaviour, not implementation;
+  - explain the number;
+  - build the lever;
+  - encode lessons in structure;
 - code, git and communication rules, including the comment ban and no AI attribution in commits.
 
 A project's own `CLAUDE.md` adds to these rules and wins on conflict. Put machine-specific routes, such as your own skills, below the import line in `~/.claude/CLAUDE.md`.
@@ -76,7 +99,10 @@ To turn it off, run `claude plugin disable istack@skills-dir` and delete the imp
 ## Credits
 
 - [gstack](https://github.com/garrytan/gstack) by Garry Tan: hard gates per skill, evidence rules for review findings, and "a report is a claim until re-run".
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan: short principles, proven-findings-only review, blast radius, reversible versus irreversible autonomy, and no comments.
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT):
+  - the skills `in-your-own-words`, `how`, `why`, `reflect`, `no-comments`, and the explanation style of `teach` and the enforcement ladder of `correct`, rewritten for istack;
+  - most of the principles;
+  - proven-findings-only review (`interrogate`) and `blast-radius`.
 - [Agent Skills](https://agentskills.io) and the [Claude Code skills docs](https://code.claude.com/docs/en/skills): the skill format.
 
 ## License

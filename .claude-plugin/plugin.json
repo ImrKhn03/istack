@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "istack",
-  "version": "0.2.0",
-  "description": "A lean development stack for Claude Code: plan, build, debug, review and ship, with standing rules that ban LLM-style comments and require proof before anything is called done.",
+  "version": "0.3.0",
+  "description": "A lean development stack for Claude Code: plan, build, debug, review and ship, plus how, why, reflect and no-comments from pstack, with standing rules that ban LLM-style comments and require proof before anything is called done.",
   "author": {
     "name": "Imran Khan"
   },
