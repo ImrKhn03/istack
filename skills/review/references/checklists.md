@@ -44,9 +44,17 @@ Use only the sections the change touches. Each line is a question; a "no" with p
 - Keyboard reachable, labelled controls, visible focus, sufficient contrast.
 - Loading, empty and error states exist.
 
+## Design and readability
+
+- Can a new reader find where a value comes from and what can change it in under a minute? Wrappers and adapters that only forward to one implementation should be inlined.
+- State kept as narrow as possible: returns over mutation, locals over fields, derived values over synced copies.
+- Types make invalid states impossible (unions or enums rather than flag combinations); input parsed once at the boundary, not re-validated inside.
+- Each piece of state has one owner and each task one way to do it; old paths removed rather than kept beside the new one.
+- Operations that change state converge if run twice or after a crash halfway.
+
 ## Tests
 
-- Would the new tests fail without the change? Do they test behaviour, not implementation?
+- Would the new tests fail without the change? Do they test behaviour, not implementation? Expected values come from the requirement, not from the code under test.
 - Edge cases from the plan covered.
 - Same failures as main, plus the new passing tests (see `/istack:build` step 3).
 

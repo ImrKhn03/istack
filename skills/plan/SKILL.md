@@ -31,6 +31,12 @@ Hard gate: no source edits until the user approves. Reading, running read-only c
 
 ## 4. Decide and split
 
+- Sketch the shape before code: types, function signatures, module boundaries. Compare two shapes. Prefer the one with a single owner for every piece of state, a single supported path for every task, and the narrowest interface for callers. For a novel or contested design, run `/istack:arena`.
+- Model the domain: explicit states and transitions instead of combinations of boolean flags. If a new requirement only fits with a workaround, redesign the part it touches rather than bolting it on.
+- Foundations first: data model and core types, then scaffolding and the way to verify, then features.
+- Concurrency: if several actors write the same file, key, record or branch, remove the sharing before adding locks.
+- Migrations: aim at the target design. When nothing external depends on the old API, move every caller and delete the old one in the same change instead of keeping a compatibility layer.
+- Product trade-offs: the better user experience beats implementation convenience; fewer polished features beat many rough ones.
 - One recommended design, at most one alternative, each with its trade-off in a sentence. Smallest change in the layer that causes the problem; reuse existing patterns; justify any new dependency, config key or file.
 - Steps, each small, keeping the build green, with its check:
 

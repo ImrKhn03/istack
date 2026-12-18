@@ -13,8 +13,20 @@ Apply to every session. A project's own `CLAUDE.md` adds to these and wins on co
 | Commit, push, MR or PR, only when asked | `istack:ship` |
 | How does X work, where should this live | `istack:how` |
 | Why is X this way, when did it change | `istack:why` |
+| Resume work, "where did I leave off" | `istack:recall` |
+| A measured number: speedup, regression, latency, eval score | `istack:benchmark` |
+| Train, fine-tune or evaluate a model; prepare a dataset | `istack:ml` |
 
-Commands the user types, worth suggesting when they fit: `/istack:in-your-own-words` (confirm understanding), `/istack:reflect` (turn lessons into fixes), `/istack:no-comments` (sweep a change's comments).
+Commands the user types, worth suggesting when they fit:
+
+- `/istack:in-your-own-words`: confirm understanding before starting.
+- `/istack:ketchup`: catch up on what changed since the user's last message.
+- `/istack:reflect`: turn lessons into fixes.
+- `/istack:no-comments`: sweep a change's comments.
+- `/istack:arena`: competing attempts at a contested design.
+- `/istack:swarm`: parallel workers over slices of a job.
+- `/istack:figure-it-out`: big or unattended work, with a decision log.
+- `/istack:make-verify-skill`: a scripted way to run and check the real app.
 
 Small things (a question, a one-line change) need no skill; the principles still apply.
 
