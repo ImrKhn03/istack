@@ -1,6 +1,6 @@
 # istack
 
-A lean development stack for [Claude Code](https://code.claude.com). It has five skills for the loop from idea to merged change and twelve smaller skills for understanding code, measuring, ML work, parallel work and learning from mistakes. One rules file applies to every session on your machine. The skills you type yourself cost almost nothing until used.
+A lean development stack for [Claude Code](https://code.claude.com). It has five skills for the loop from idea to merged change, seven small skills for understanding code, measuring and learning from mistakes, and one rules file that applies to every session on your machine.
 
 It takes the parts of [gstack](https://github.com/garrytan/gstack) and [pstack](https://github.com/cursor/plugins/tree/main/pstack) that change outcomes, rewritten as one consistent set, and leaves out the rest. It is plain Markdown plus two shell scripts. There are no daemons, no build step and no hooks.
 
@@ -28,7 +28,7 @@ AI coding agents fail in predictable ways. istack answers each one with a gate i
 
 Claude picks the skill from its description and the routing table in the rules, so you rarely type these commands. They are there when you want to force a step.
 
-### Understanding, measuring and ML
+### Understanding and measuring
 
 Claude uses these on its own when the request fits.
 
@@ -37,8 +37,7 @@ Claude uses these on its own when the request fits.
 | `/istack:how` | Explains how part of the codebase works today (entry points, data flow, who owns what), plain definition first, then as deep as you want to go. Read-only. |
 | `/istack:why` | Explains why code is the way it is from commits, MR and PR discussions, tickets and changelogs, with citations, keeping what the authors wrote apart from inference. Read-only. |
 | `/istack:recall` | Rebuilds where you left off on a topic from past Claude Code sessions, git, MRs and tickets: capsule, threads with status, recurring problems, next move. |
-| `/istack:benchmark` | Vets a measured number before anyone acts on it. It names the bottleneck, then checks both sides were tuned, the result is physically possible, nothing errored, the runs repeat, the gain matters end to end, and the work actually ran. Covers model eval scores too. |
-| `/istack:ml` | Experiment discipline for training and evaluation: baseline first, splits that do not leak, the metric fixed before training, every run logged, cost checked before cloud GPUs, and metrics for speech, TTS, denoising and LLMs. |
+| `/istack:benchmark` | Vets a measured number before anyone acts on it. It names the bottleneck, then checks both sides were tuned, the result is physically possible, nothing errored, the runs repeat, the gain matters end to end, and the work actually ran. |
 
 ### Commands you type
 
@@ -47,17 +46,11 @@ These run only when you type them.
 | Skill | Does |
 |---|---|
 | `/istack:in-your-own-words` | Restates your goal, the problem behind it, the constraints and what is unclear, before any work starts. |
-| `/istack:ketchup` | Catches you up on what changed since your last message and lists every decision waiting on you, with a recommendation. |
 | `/istack:reflect` | Turns the session's lessons into fixes at the strongest level: make the mistake impossible, then make it fail a check, then automate it, and only then write it down. Asks before editing. |
 | `/istack:no-comments` | Sweeps the comments a change adds: deletes narration and history, rewrites code that needed explaining, turns constraints into tests or types, keeps the rare real "why". |
-| `/istack:arena` | Several parallel attempts at a contested design, judged against a rubric, best base picked, best ideas from the rest grafted in. |
-| `/istack:swarm` | Parallel workers over slices of a job, or racing on one brief, merged into one report where gaps are never counted as passes. |
-| `/istack:figure-it-out` | Plans and runs big or unattended work as small, verifiable experiments, with a decision log you can audit later. |
-| `/istack:make-verify-skill` | Writes a `verify-<app>` skill for a project that launches the real app, drives it like a user and captures evidence, then proves it by running it once. |
-
 ## Rules
 
-[`rules/istack.md`](rules/istack.md) is under 70 lines and is imported from `~/.claude/CLAUDE.md`, so it applies everywhere. It holds:
+[`rules/istack.md`](rules/istack.md) is about 60 lines and is imported from `~/.claude/CLAUDE.md`, so it applies everywhere. It holds:
 
 - the routing table;
 - eleven one-line principles:
@@ -115,7 +108,7 @@ To turn it off, run `claude plugin disable istack@skills-dir` and delete the imp
 
 - [gstack](https://github.com/garrytan/gstack) by Garry Tan: hard gates per skill, evidence rules for review findings, and "a report is a claim until re-run".
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT):
-  - the skills `in-your-own-words`, `how`, `why`, `recall`, `ketchup`, `reflect`, `no-comments`, `arena`, `swarm`, `figure-it-out` (with `show-me-your-work`'s decision log), `benchmark-checklist` and `create-verification-skill`, all rewritten for istack;
+  - the skills `in-your-own-words`, `how`, `why`, `recall`, `reflect`, `no-comments` and `benchmark-checklist`, rewritten for istack;
   - the explanation style of `teach`, the enforcement ladder of `correct`, and `architect` and `tdd` folded into `plan` and `build`;
   - the principles, in the rules or in the skills where they apply;
   - proven-findings-only review (`interrogate`) and `blast-radius`.
