@@ -21,7 +21,7 @@ argument-hint: "[ticket key or title]"
 
 ## 3. Commit and scan
 
-- Subject: imperative, conventional type, ticket key if any (`fix: stop duplicate greeting on reconnect (PROJ-123)`). Body: the cause and the change.
+- Subject: imperative, conventional type, ticket key if any (`fix: reject expired tokens on refresh (PROJ-123)`). Body: the cause and the change.
 - No AI attribution: no `Co-Authored-By` trailer, no "Generated with" line.
 - Before pushing: `trivy fs --quiet --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --skip-dirs node_modules --exit-code 1 .` (mirror stricter CI settings if the repo has them). Fix findings or report them; never push a known failure.
 
